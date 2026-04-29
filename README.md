@@ -1,6 +1,6 @@
 # BGI BM Converter
 
-面向 .bm / BF_Movie 动画资源的 Windows 图形化转换工具。
+面向 .bm / BF_Movie 动画资源的 Windows 图形化转换工具。适用于 BGI (Buriko General Interpreter) / Ethornell 引擎。
 
 BM Converter 提供图形界面、C 加速解码、PNG 序列导出、透明视频导出、Ren'Py 输出适配，以及去黑底、去块/去噪、批量处理等能力，适合把历史游戏资源里的 BM 动画快速整理成现代工作流可用的格式。
 
