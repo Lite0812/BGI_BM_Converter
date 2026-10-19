@@ -936,13 +936,15 @@ def decode_frame(decoder, data, width, height):
     pad_skip = ((decoder.width >> 3) + 7) >> 3
 
     for j in range(y_blocks):
-        if j + 1 >= len(offsets): break
+        if j >= len(offsets): break
         mask = None
         if 0 <= offsets[j] and offsets[j] + pad_skip <= len(compressed_data):
             mask = compressed_data[offsets[j] : offsets[j] + pad_skip]
         
         block_offset = offsets[j] + pad_skip
-        next_offset = offsets[j + 1]
+        # Start-only tables end at the frame boundary; an explicit next
+        # offset still keeps the final color strip separate from Alpha.
+        next_offset = offsets[j + 1] if j + 1 < len(offsets) else len(compressed_data)
 
         if block_offset < 0 or block_offset >= len(compressed_data): continue
         block_len = next_offset - block_offset

@@ -558,9 +558,11 @@ DLL_EXPORT int decode_bm_frame(const uint8_t* frame_data, int data_len,
 #pragma omp parallel for schedule(static)
 #endif
     for (int row = 0; row < y_blocks; row++) {
-        if (row + 1 >= offset_count) continue;
+        if (row >= offset_count) continue;
         int row_off = offsets[row];
-        int next_off = offsets[row + 1];
+        // A start-only table has no terminal offset for the last strip.
+        // An explicit next offset still bounds color data before Alpha.
+        int next_off = row + 1 < offset_count ? offsets[row + 1] : comp_len;
         if (row_off < 0 || row_off >= comp_len) continue;
         if (next_off < 0 || next_off > comp_len) continue;
         int block_off = row_off + pad_skip;
